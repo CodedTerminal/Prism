@@ -10,3 +10,5 @@ resources:
   - redis.yaml
   - redis-network-policy.yaml
   - ingress.yaml
+  - hpa.yaml
+  - pdb.yaml

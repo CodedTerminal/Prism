@@ -42,3 +42,59 @@ checks dependency readiness and the Prometheus uptime sample through localhost.
 A rollout that stops making progress is marked failed after 10 minutes. Use
 `kubectl -n prism-staging rollout undo deployment/prism-server` to restore the
 previous revision if needed.
+
+## Scaling and availability
+
+The base kustomization includes HPAs and PodDisruptionBudgets (PDBs) for the
+server and web deployments. Staging and production inherit these resources
+through `../../base`; production additionally raises replica bounds and uses a
+longer scale-down window.
+
+### HorizontalPodAutoscaler
+
+Both workloads scale between 2 and 6 replicas in base. HPAs target 70% average
+CPU and 80% average memory utilization. Production raises the server range to
+3–12 replicas and the web range to 3–10. Scale-up can add up to two pods per
+minute; scale-down waits for five minutes of low utilization in base and ten
+minutes in production.
+
+The server HPA uses CPU and memory now. Queue-depth scaling requires a metric
+exporter and a custom metrics adapter that exposes the queue metric through
+Kubernetes; add a `Pods`-type HPA metric after that API is available. Until
+then, CPU and memory scaling remain active.
+
+Inspect autoscaler status with:
+
+```sh
+kubectl -n prism get hpa
+kubectl -n prism describe hpa prism-server-hpa
+```
+
+### PodDisruptionBudget
+
+The base PDBs require at least one ready server and web pod to remain available
+during voluntary disruptions such as node drains and cluster upgrades. Staging
+and production inherit the same minimum.
+
+### Resource requests and limits
+
+| Workload | Base requests | Base limits | Production requests | Production limits |
+|----------|---------------|-------------|---------------------|-------------------|
+| Server | 250m CPU / 256Mi | 1000m CPU / 1Gi | 500m CPU / 512Mi | 2000m CPU / 2Gi |
+| Web | 100m CPU / 128Mi | 500m CPU / 512Mi | 250m CPU / 256Mi | 1000m CPU / 1Gi |
+
+Limits are higher than requests to leave short-lived burst headroom; requests
+also provide the denominator used by the HPA utilization targets.
+
+These are starting values, not benchmark results: no Kubernetes workload
+benchmark report is checked into the repository. Compare live requests and
+limits with staging/production usage before tuning them:
+
+```sh
+kubectl -n prism top pods
+kubectl -n prism describe deployment prism-server
+```
+
+Update base values in `base/server-deployment.yaml` and
+`base/web-deployment.yaml`; production overrides are in
+`overlays/production/patches/resources.yaml`.

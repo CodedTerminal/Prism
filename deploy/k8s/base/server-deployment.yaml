@@ -37,6 +37,7 @@ spec:
                   key: REDIS_PASSWORD
           resources:
             requests:
+              # Scheduling/HPA baseline; the 4x limits leave room for bursts.
               cpu: 250m
               memory: 256Mi
             limits:

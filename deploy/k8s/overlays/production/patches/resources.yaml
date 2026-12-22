@@ -9,6 +9,7 @@ spec:
         - name: server
           resources:
             requests:
+              # Higher production floor than base; limits allow 4x headroom.
               cpu: 500m
               memory: 512Mi
             limits:
@@ -26,6 +27,7 @@ spec:
         - name: web
           resources:
             requests:
+              # Higher production floor than base; limits allow 4x headroom.
               cpu: 250m
               memory: 256Mi
             limits:

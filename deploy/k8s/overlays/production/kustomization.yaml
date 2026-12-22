@@ -15,6 +15,7 @@ patches:
       version: v1
       kind: Deployment
       name: prism-server
+  - path: patches/hpa.yaml
 images:
   - name: ghcr.io/devniola/prism-web
     newName: ghcr.io/devniola/prism-web

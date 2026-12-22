@@ -1,3 +1,4 @@
+# Keep one server pod available during voluntary disruptions such as drains.
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
@@ -12,6 +13,7 @@ spec:
       app.kubernetes.io/name: prism
       app.kubernetes.io/component: server
 ---
+# Keep one web pod available during voluntary disruptions such as drains.
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:

@@ -33,6 +33,7 @@ spec:
               value: "/api"
           resources:
             requests:
+              # Scheduling/HPA baseline; limits allow short-lived traffic bursts.
               cpu: 100m
               memory: 128Mi
             limits:
