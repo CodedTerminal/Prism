@@ -1,0 +1,47 @@
+name: MSRV
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+  schedule:
+    # Weekly scan every Monday at 07:00 UTC
+    - cron: "0 7 * * 1"
+
+env:
+  CARGO_TERM_COLOR: always
+  # Minimum Supported Rust Version — must match rust-version in Cargo.toml
+  MSRV: "1.77"
+
+jobs:
+  msrv:
+    name: MSRV ${{ env.MSRV }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install MSRV toolchain (${{ env.MSRV }})
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.MSRV }}
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Cargo registry and target directory
+        uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: "msrv-${{ env.MSRV }}"
+
+      - name: Build core crate on MSRV
+        run: cargo build -p grat-core --all-features
+
+      - name: Build CLI crate on MSRV
+        run: cargo build -p grat-cli --all-features
+
+      - name: Build WASM crate on MSRV
+        run: cargo build -p grat-wasm --target wasm32-unknown-unknown
+
+      - name: Run core tests on MSRV
+        run: cargo test -p grat-core --all-features

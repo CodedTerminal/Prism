@@ -50,7 +50,7 @@ Pre-compiled, standalone CLI binaries for Linux (x86_64, aarch64), macOS (Apple 
 ### Build from Source
 
 1. **Prerequisites**:
-   - Rust 1.77 or higher.
+   - Rust 1.77 or higher. (enforced by CI)
    - Node.js 20 or higher.
    - pnpm installed.
 

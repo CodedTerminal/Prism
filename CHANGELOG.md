@@ -1,3 +1,11 @@
+## [Unreleased]
+
+### Added
+- Encode MSRV 1.77 in `[workspace.package]` `rust-version` field across all crates.
+- Add `.github/workflows/msrv.yml` CI job that builds core/cli/wasm and runs core
+  tests on the pinned MSRV toolchain; runs on push/PR and weekly on Mondays.
+- Document that MSRV bumps must be noted in CHANGELOG and surfaced as explicit PRs.
+
 # [1.7.0](https://github.com/DevNiola/Prism/compare/v1.6.0...v1.7.0) (2026-11-26)
 
 
