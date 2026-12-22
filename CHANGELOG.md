@@ -1,3 +1,11 @@
+## [Unreleased]
+
+### Added
+- Add `.github/workflows/cargo-audit-deny.yml` with `cargo audit` (advisories)
+  and `cargo deny` (licenses/bans/sources) jobs; both run on push/PR and weekly.
+- Commit `deny.toml` with the project license allowlist (Apache-2.0, MIT, BSD,
+  ISC, MPL-2.0, etc.) and an empty, documented ignore list for RUSTSEC advisories.
+
 # [1.7.0](https://github.com/DevNiola/Prism/compare/v1.6.0...v1.7.0) (2026-11-26)
 
 

@@ -1,0 +1,65 @@
+# cargo-deny policy for Prism
+# https://embarkstudios.github.io/cargo-deny/
+
+[graph]
+targets = [
+    { triple = "x86_64-unknown-linux-gnu" },
+    { triple = "x86_64-apple-darwin" },
+    { triple = "aarch64-apple-darwin" },
+    { triple = "wasm32-unknown-unknown" },
+]
+
+# ---------------------------------------------------------------------------
+# Advisories — block crates with known security vulnerabilities
+# ---------------------------------------------------------------------------
+[advisories]
+version = 2
+# Fail on any advisory that hasn't been explicitly ignored below.
+ignore = [
+    # Example format (add real ignores with an expiry note):
+    # { id = "RUSTSEC-0000-0000", reason = "not reachable via our call path", expires = "2025-12-31" },
+]
+
+# ---------------------------------------------------------------------------
+# Licenses — allow only permissive / weak-copyleft licenses
+# ---------------------------------------------------------------------------
+[licenses]
+version = 2
+allow = [
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "MIT",
+    "MIT-0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-DFS-2016",
+    "Unicode-3.0",
+    "OpenSSL",
+    "Zlib",
+    "CC0-1.0",
+    "MPL-2.0",   # weak copyleft — acceptable for library dependencies
+]
+# Exceptions for crates with non-standard license expressions
+exceptions = []
+
+# ---------------------------------------------------------------------------
+# Bans — flag duplicate crate versions and unwanted crates
+# ---------------------------------------------------------------------------
+[bans]
+# Warn (not error) on duplicate versions so we can audit before hardening.
+multiple-versions = "warn"
+# Crates that must never appear in the dependency graph
+deny = []
+# Known duplicates we have audited and accepted
+skip = []
+skip-tree = []
+
+# ---------------------------------------------------------------------------
+# Sources — only allow crates from crates.io and our own workspace paths
+# ---------------------------------------------------------------------------
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []
