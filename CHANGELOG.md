@@ -1,3 +1,12 @@
+## [Unreleased]
+
+### Added
+- Add `deploy/k8s/overlays/dev/` — dev overlay with single replicas, low
+  resource requests, testnet defaults, and a mock (no-persistence) Redis.
+- Add `make k8s-dev-up`, `make k8s-dev-down`, and `make k8s-dev-status`
+  Makefile targets for local cluster lifecycle management.
+- Document dev overlay prerequisites and workflow in `deploy/k8s/README.md`.
+
 # [1.7.0](https://github.com/DevNiola/Prism/compare/v1.6.0...v1.7.0) (2026-11-26)
 
 
