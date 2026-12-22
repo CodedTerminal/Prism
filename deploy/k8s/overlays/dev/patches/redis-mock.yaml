@@ -1,0 +1,29 @@
+# Dev: reduce Redis to a minimal in-memory instance with no persistence.
+# This avoids a PersistentVolumeClaim in local clusters that may not
+# have a default StorageClass.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: prism-redis
+spec:
+  template:
+    spec:
+      containers:
+        - name: redis
+          # Override the production command: disable AOF persistence
+          # and run without authentication for dev simplicity.
+          command:
+            - redis-server
+            - "--save"
+            - ""
+            - "--appendonly"
+            - "no"
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+  # Use emptyDir instead of a PVC so no StorageClass is required.
+  volumeClaimTemplates: []

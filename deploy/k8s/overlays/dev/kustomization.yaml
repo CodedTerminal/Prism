@@ -1,0 +1,28 @@
+# Dev overlay — cheap cluster profile for local development.
+# Apply against kind or minikube with:
+#   make k8s-dev-up    (apply)
+#   make k8s-dev-down  (delete)
+#
+# Prerequisites: kind or minikube, kubectl, kustomize >= 5.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: prism-dev
+
+resources:
+  - ../../base
+  - namespace.yaml
+
+patches:
+  - path: patches/replicas.yaml
+  - path: patches/resources.yaml
+  - path: patches/configmap.yaml
+  - path: patches/redis-mock.yaml
+
+images:
+  - name: ghcr.io/devniola/prism-web
+    newName: ghcr.io/devniola/prism-web
+    newTag: "latest"
+  - name: ghcr.io/devniola/prism-server
+    newName: ghcr.io/devniola/prism-server
+    newTag: "latest"

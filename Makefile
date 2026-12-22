@@ -26,7 +26,8 @@
 
 .PHONY: up down logs restart clean ps build \
         rust-build rust-test rust-fmt rust-lint \
-        install web-dev server-dev
+        install web-dev server-dev \
+        k8s-dev-up k8s-dev-down k8s-dev-status
 
 COMPOSE := docker compose
 
@@ -104,3 +105,21 @@ web-wasm:
 	wasm-pack build crates/wasm --target web --release
 	mkdir -p apps/web/public/wasm
 	cp crates/wasm/pkg/grat_wasm.js crates/wasm/pkg/grat_wasm_bg.wasm apps/web/public/wasm/
+
+# ---------------------------------------------------------------------------
+# Kubernetes dev overlay — requires kind or minikube + kubectl
+# ---------------------------------------------------------------------------
+
+## k8s-dev-up: apply the dev overlay to the local cluster (kind/minikube)
+k8s-dev-up:
+	kubectl apply -k deploy/k8s/overlays/dev
+	kubectl -n prism-dev rollout status deployment/prism-server --timeout=5m
+	kubectl -n prism-dev rollout status deployment/prism-web --timeout=5m
+
+## k8s-dev-down: delete all dev overlay resources from the local cluster
+k8s-dev-down:
+	kubectl delete -k deploy/k8s/overlays/dev --ignore-not-found=true
+
+## k8s-dev-status: show pod and service status in prism-dev namespace
+k8s-dev-status:
+	kubectl -n prism-dev get pods,svc,hpa,pdb

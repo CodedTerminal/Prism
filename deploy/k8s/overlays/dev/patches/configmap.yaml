@@ -1,0 +1,15 @@
+# Dev configmap overrides — point at testnet and loosen CORS.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prism-config
+data:
+  # Stellar testnet horizon endpoint (public, no auth required).
+  HORIZON_URL: "https://horizon-testnet.stellar.org"
+  SOROBAN_RPC_URL: "https://soroban-testnet.stellar.org"
+  NETWORK_PASSPHRASE: "Test SDF Network ; September 2015"
+  # Allow all origins in dev; production overlay restricts this.
+  CORS_ORIGINS: "*"
+  NODE_ENV: "development"
+  PORT: "3001"
+  REDIS_URL: "redis://prism-redis:6379"

@@ -1,0 +1,37 @@
+# Dev: low resource requests and limits for local clusters.
+# These values are intentionally below production to allow running on a
+# developer laptop with 8–16 GiB RAM.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prism-server
+spec:
+  template:
+    spec:
+      containers:
+        - name: server
+          resources:
+            requests:
+              # 50 m CPU is enough for idle decode requests in dev.
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prism-web
+spec:
+  template:
+    spec:
+      containers:
+        - name: web
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
